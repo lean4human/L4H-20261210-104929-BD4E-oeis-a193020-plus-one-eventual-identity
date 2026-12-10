@@ -24,6 +24,30 @@
           "value": "该公式给出这族二进制词在指数充分大时的不同自交错词数，精确计数为指数的平方。"
         }
       },
+      "review": {
+        "boundary_cases": "The first exponent of a chosen tail is allowed. For K=1 the first active case is k=1 with input 3 and count one, in agreement with the source example.",
+        "correspondence": {
+          "conclusion": "There exists one positive natural K for which the distinct self-shuffle count of 2^k+1 is k squared at every natural k at or above K.",
+          "correspondence": "The binary decoder, shuffle recursion and Finset cardinality implement the OEIS count. An inclusive natural threshold represents the source lower-bound caveat.",
+          "definitions": "Represent a positive input by its ordinary most-significant-first binary word. Interleave two copies in order and count the set of distinct resulting lists.",
+          "hypotheses": "The exponents and threshold are natural numbers and the threshold is positive. The input is positive at all selected indices because it has the form 2^k+1.",
+          "reviewer": "site-review-CxX16YSEg4OkPCed0FDN7jtoF_EPUxFGey_ckDDV1zI",
+          "scope": "The frozen target covers the plus-one assertion from COMMENTS. Each of the eight remaining conjectures in that paragraph has its own distinct family of indices.",
+          "source_statement": "The OEIS A193020 COMMENTS identify the eventual plus-one formula and illustrate it using positive exponents. The entry NAME and EXAMPLE specify the count."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the count locally. The proof draft imports the pinned TrureTuring theorem and identifies the two shuffle enumerations.",
+        "domains": "Lean Nat models the stated exponent and threshold domains. Although the full OEIS sequence starts at zero, all indices selected by this proposition are at least three.",
+        "evidence": {
+          "audit_sha256": "ef4cf384be479f05248b88e855c6d07c9004bda933aed551fec893f5c896f6ea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "15ad2e9cb3da8e005c472f4ad602722ddf1c683bf3bb7ddedcfd0bbfb2a58c62"
+        },
+        "nonvacuity": "The tail includes its own threshold and is unbounded. For every selected index, concatenation of the two copies supplies an attainable shuffle output.",
+        "preparer": "site-publication-3215aefd073768087ef9a0e0daeeae03ac8c1502",
+        "reviewer": "site-review-CxX16YSEg4OkPCed0FDN7jtoF_EPUxFGey_ckDDV1zI",
+        "source_sha256": "d4b59e4341f4c9de65d419d76e33565e2bbae0a6b1e1851f1cdfdaecc8c72f06",
+        "target_digest": "b69ba037eee4effc9e0d0c9571d447f2ad1c24c5cdcb0f07c780494b8688ceab"
+      },
       "source": {
         "authors": [
           "John W. Layman"
@@ -34,7 +58,7 @@
         "revision": "3215aefd073768087ef9a0e0daeeae03ac8c1502",
         "sha256": "d4b59e4341f4c9de65d419d76e33565e2bbae0a6b1e1851f1cdfdaecc8c72f06"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b69ba037eee4effc9e0d0c9571d447f2ad1c24c5cdcb0f07c780494b8688ceab"
     }
   }
