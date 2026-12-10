@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OEIS gives offset zero for the full sequence. In this target k is at least one, so the first index possibly used is 3 and the encoding of zero is outside the obligation.",
+      "clause": "binary-word",
+      "conclusion": "The word consumed by the two-copy shuffle is the source binary numeral rather than a padded or labelled representation.",
+      "definitions": "Nat.digits 2 gives base-two digits least-significant first. Reversal yields the ordinary word and the Bool map sends the digit one to true and zero to false.",
+      "dependencies": "The word construction uses Mathlib Nat.digits, List.reverse and List.map. The target requires no external conjecture for the representation.",
+      "hypotheses": "The manuscript uses ordinary binary numerals at positive n. The selected indices are positive by their form 2^k+1, so the Lean function can be total on Nat.",
+      "nonvacuity": "The source example n=9 gives 1001 and the same four digits in the Lean representation. Such positive indices exist throughout every exponent tail.",
+      "quantifiers": "The definition is pointwise in a natural input n. The target applies it at every 2^k+1 with k in the specified natural tail.",
+      "scope_and_credit": "OEIS A193020 NAME and EXAMPLE specify the ordinary binary numeral in the conjecture credited to John W. Layman. The Bool encoding is a formal representation choice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either empty input has exactly the other word as output and two empty inputs yield the singleton list containing the empty word, which terminates the enumeration.",
+      "clause": "order-preserving-shuffle",
+      "conclusion": "Every permitted order-preserving merge follows a branch for each chosen head. The enumeration contains its output even when schedules coincide.",
+      "definitions": "With two nonempty lists, each branch consumes one available head and preserves both residual orders. An empty side leaves the other list as the sole completion.",
+      "dependencies": "The enumeration uses List.cons, map and append. The natural sum of the lengths decreases when either nonempty branch consumes a head.",
+      "hypotheses": "The source requires internal order in both copies. The recursion does not impose alternation or any further restriction on the producing interleaving.",
+      "nonvacuity": "For two copies, taking the entire first copy and then the second gives one witness. The source example marks digits to illustrate an explicit producing interleaving.",
+      "quantifiers": "The shuffle recursion accepts two finite words. The count specializes both arguments to the same binary word at every index in the target tail.",
+      "scope_and_credit": "The OEIS COMMENTS link the self-shuffle definition, and EXAMPLE marks positions from the two ordered copies. TrureTuring uses the corresponding ordinary shuffle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k=1 the two source words are both 11. All schedules then produce 1111, and the set has cardinality one as in the source example a(3)=1.",
+      "clause": "distinct-output-count",
+      "conclusion": "The left side is a count of distinct self-shuffle words, matching the entry NAME and its nine distinct results at n=9 in EXAMPLE.",
+      "definitions": "The two arguments to a193020Shuffles coincide. The conversion to Finset merges equal Bool lists before its natural cardinality is taken.",
+      "dependencies": "List.toFinset uses equality on finite Bool lists and Finset.card supplies the Nat count. No counting identity is assumed by the definition.",
+      "hypotheses": "Words are equal by their unlabelled digit lists. Prime marks in the OEIS example indicate a producing assignment only and impose no distinction on outputs.",
+      "nonvacuity": "A concatenation of the two copies is always a permitted output, so the set is inhabited. Deduplication leaves that output in the support.",
+      "quantifiers": "At each input n, count the finite set once in the equality. Multiplicity of any particular producing schedule has no quantified role in the target.",
+      "scope_and_credit": "The original distinct-word count is credited in OEIS A193020. The Lean count uses set cardinality to express that same language support.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first admissible k for a chosen K is K itself. Exponent zero is outside the target since K is positive, and positive n follows throughout the tail.",
+      "clause": "positive-natural-tail",
+      "conclusion": "The source and target both require a full infinite tail for this identity. The frozen proposition leaves the choice of positive threshold existential.",
+      "definitions": "The roles of K and k are the common cutoff and the varying exponent. The positive index n is supplied by the expression 2^k+1.",
+      "dependencies": "This translation uses only natural-number order, arithmetic and quantifiers. Both the K positivity conjunct and the conditional on k are explicit in Lean.",
+      "hypotheses": "The original caveat says k must exceed a lower bound. Over natural exponents an inclusive positive threshold represents the same eventuality by shifting the bound.",
+      "nonvacuity": "The natural tail contains K and every larger natural. There is no hypothesis making the tail empty or identifying it with the finite data range.",
+      "quantifiers": "One natural threshold K is chosen before the universal quantification of natural k. The implication imposes the equality for every k with K ≤ k.",
+      "scope_and_credit": "This is the lower-bound caveat in Layman’s OEIS COMMENTS. The formal result later supplies K=1, which is a witness for the stated existential target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The archived examples agree at k=1 and k=3 with a(3)=1 and a(9)=9. The existential statement governs the full tail beyond the example list.",
+      "clause": "plus-one-equation",
+      "conclusion": "The frozen proposition asserts equality in Nat in the affirmative direction for the selected plus-one family. The concluding words of OEIS COMMENTS give the same equation.",
+      "definitions": "The power 2^k is formed before adding one on the left, and the right side is k squared. a193020Count is the distinct self-shuffle count.",
+      "dependencies": "The frozen target uses its local word and count definitions plus Mathlib. The later cited proof identifies those definitions with the pinned upstream definitions.",
+      "hypotheses": "For the varying exponent the sole guard is K ≤ k. The statement preserves the assumption that K is a positive natural and assumes no shuffle count formula.",
+      "nonvacuity": "Every candidate K is itself a tested exponent and larger exponents occur without bound. A finite prefix cannot establish the universal clause.",
+      "quantifiers": "The equation is under an existential natural threshold followed by the universal natural exponent. TrureTuring supplies the same statement with witness one.",
+      "scope_and_credit": "Layman is credited for the plus-one conjecture in OEIS A193020. TrureTuring gets credit for the later formal proof of this selected equation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "15ad2e9cb3da8e005c472f4ad602722ddf1c683bf3bb7ddedcfd0bbfb2a58c62",
+  "repository": "lean4human/L4H-20261210-104929-BD4E-oeis-a193020-plus-one-eventual-identity",
+  "reviewer_operation": "site-review-CxX16YSEg4OkPCed0FDN7jtoF_EPUxFGey_ckDDV1zI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript and accepted English and Chinese texts contain the complete selected assertion from OEIS A193020 COMMENTS. The archived NAME and EXAMPLE fix an ordinary binary numeral, two order-preserving copies and equality of output words for deduplication. The five anchored clauses cover those definitions, the positive natural threshold and the universally quantified tail, and the precise equality at powers of two plus one. The source lower-bound caveat is represented by an inclusive threshold on natural exponents. The eight other formulas from the same paragraph address separate input families. They carry no hypotheses or conclusion into this selected target.",
+  "source_digest": "d4b59e4341f4c9de65d419d76e33565e2bbae0a6b1e1851f1cdfdaecc8c72f06",
+  "target_id": "proposition"
+}

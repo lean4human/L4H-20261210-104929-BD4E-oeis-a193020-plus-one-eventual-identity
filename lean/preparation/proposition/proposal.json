@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "ordinary binary representation of $n$ without leading zeros",
+      "id": "binary-word",
+      "lean_fragment": "def a193020BinaryWord (n : Nat) : List Bool :=\n  (Nat.digits 2 n).reverse.map (fun d => d == 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "interleaving two copies of the ordinary binary representation of $n$ without leading zeros. Each copy retains its internal order,",
+      "id": "order-preserving-shuffle",
+      "lean_fragment": "def a193020Shuffles : List Bool → List Bool → List (List Bool)\n  | [], right => [right]\n  | left, [] => [left]\n  | a :: left, b :: right =>\n      (a193020Shuffles left (b :: right)).map (List.cons a) ++\n        (a193020Shuffles (a :: left) right).map (List.cons b)\ntermination_by left right => left.length + right.length\ndecreasing_by all_goals simp_wf",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "interleavings that give the same word contribute only once.",
+      "id": "distinct-output-count",
+      "lean_fragment": "def a193020Count (n : Nat) : Nat :=\n  ((a193020Shuffles (a193020BinaryWord n) (a193020BinaryWord n)).toFinset).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The input index $n$ is positive. The exponents and the threshold are natural numbers, with $K$ positive.",
+      "id": "positive-natural-tail",
+      "lean_fragment": "∃ K : Nat, 1 ≤ K ∧ ∀ k : Nat, K ≤ k → a193020Count (2 ^ k + 1) = k ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture is that there exists a natural number $K\\ge 1$ such that $a(2^k+1)=k^2$ for every natural number $k\\ge K$.",
+      "id": "plus-one-equation",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ K : Nat, 1 ≤ K ∧ ∀ k : Nat, K ≤ k → a193020Count (2 ^ k + 1) = k ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3215aefd073768087ef9a0e0daeeae03ac8c1502",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the eventual plus-one assertion precise with an existential positive threshold and a universal equality on the natural tail.",
+      "credit": "The source attribution is John W. Layman in OEIS A193020. TrureTuring supplies the subsequent pinned Lean proof with threshold one.",
+      "motivation": "The OEIS table suggests that a simple family of ordinary binary numerals has an exact quadratic count of distinct self-shuffle outputs.",
+      "statement": "For each positive integer $n$, let $a(n)$ be the number of distinct words obtained by interleaving two copies of the ordinary binary representation of $n$ without leading zeros. Each copy retains its internal order, and interleavings that give the same word contribute only once. The conjecture is that there exists a natural number $K\\ge 1$ such that $a(2^k+1)=k^2$ for every natural number $k\\ge K$.",
+      "title": "Layman’s OEIS A193020 conjecture on self-shuffles at powers of two plus one"
+    },
+    "zh": {
+      "contribution": "形式化目标给出正自然数阈值的存在量词，并要求加一族的计数等式对阈值及以上的所有自然数指数成立。",
+      "credit": "原猜想归于 OEIS A193020 条目署名人 John W. Layman。后续固定版本的 Lean 证明由 TrureTuring 提供，取阈值一。",
+      "motivation": "OEIS 的数表提示，这族普通二进制词的不同自交错输出数可能精确等于指数的平方。",
+      "statement": "对每个正整数 $n$，将 $n$ 的无前导零二进制表示视为一个词。令 $a(n)$ 为将该词的两份副本交错后得到的不同词的个数。交错时保持每份副本内部的顺序，同一个输出词只计一次。猜想存在自然数 $K\\ge 1$，使得对每个自然数 $k\\ge K$，都有 $a(2^k+1)=k^2$。",
+      "title": "Layman 的 OEIS A193020 猜想：二的幂加一时的自交错词计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-104929-BD4E-oeis-a193020-plus-one-eventual-identity",
+  "review_scope": {
+    "boundary_cases": "The first exponent of a chosen tail is allowed. For K=1 the first active case is k=1 with input 3 and count one, in agreement with the source example.",
+    "correspondence": {
+      "conclusion": "There exists one positive natural K for which the distinct self-shuffle count of 2^k+1 is k squared at every natural k at or above K.",
+      "correspondence": "The binary decoder, shuffle recursion and Finset cardinality implement the OEIS count. An inclusive natural threshold represents the source lower-bound caveat.",
+      "definitions": "Represent a positive input by its ordinary most-significant-first binary word. Interleave two copies in order and count the set of distinct resulting lists.",
+      "hypotheses": "The exponents and threshold are natural numbers and the threshold is positive. The input is positive at all selected indices because it has the form 2^k+1.",
+      "reviewer": "site-review-CxX16YSEg4OkPCed0FDN7jtoF_EPUxFGey_ckDDV1zI",
+      "scope": "The frozen target covers the plus-one assertion from COMMENTS. Each of the eight remaining conjectures in that paragraph has its own distinct family of indices.",
+      "source_statement": "The OEIS A193020 COMMENTS identify the eventual plus-one formula and illustrate it using positive exponents. The entry NAME and EXAMPLE specify the count."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the count locally. The proof draft imports the pinned TrureTuring theorem and identifies the two shuffle enumerations.",
+    "domains": "Lean Nat models the stated exponent and threshold domains. Although the full OEIS sequence starts at zero, all indices selected by this proposition are at least three.",
+    "nonvacuity": "The tail includes its own threshold and is unbounded. For every selected index, concatenation of the two copies supplies an attainable shuffle output.",
+    "preparer": "site-publication-3215aefd073768087ef9a0e0daeeae03ac8c1502",
+    "reviewer": "site-review-CxX16YSEg4OkPCed0FDN7jtoF_EPUxFGey_ckDDV1zI",
+    "source_sha256": "d4b59e4341f4c9de65d419d76e33565e2bbae0a6b1e1851f1cdfdaecc8c72f06",
+    "target_digest": "b69ba037eee4effc9e0d0c9571d447f2ad1c24c5cdcb0f07c780494b8688ceab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John W. Layman"
+    ],
+    "locator": "OEIS A193020, revision 13, COMMENTS, the paragraph beginning “An examination of the terms of the sequence leads to the following conjectures”. The paragraph specifies the lower-bound caveat and singles out “leading to the conjecture that a(2^k+1)=k^2.” See the entry name and EXAMPLE for the distinct-output count.",
+    "path": "README.md",
+    "prior_credit": "John W. Layman is credited in the OEIS entry. TrureTuring’s fixed theorem D5.S1.Words.EndpointShuffleSupport.result proves the published eventual identity with threshold $K=1$.",
+    "revision": "3215aefd073768087ef9a0e0daeeae03ac8c1502",
+    "sha256": "d4b59e4341f4c9de65d419d76e33565e2bbae0a6b1e1851f1cdfdaecc8c72f06"
+  },
+  "source_digest": "d4b59e4341f4c9de65d419d76e33565e2bbae0a6b1e1851f1cdfdaecc8c72f06",
+  "sources": {
+    "README.md": {
+      "sha256": "d4b59e4341f4c9de65d419d76e33565e2bbae0a6b1e1851f1cdfdaecc8c72f06"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Enumerate order-preserving interleavings of two binary words. -/\ndef a193020Shuffles : List Bool → List Bool → List (List Bool)\n  | [], right => [right]\n  | left, [] => [left]\n  | a :: left, b :: right =>\n      (a193020Shuffles left (b :: right)).map (List.cons a) ++\n        (a193020Shuffles (a :: left) right).map (List.cons b)\ntermination_by left right => left.length + right.length\ndecreasing_by all_goals simp_wf\n\n/-- The ordinary binary word for a positive integer, most significant digit first. -/\ndef a193020BinaryWord (n : Nat) : List Bool :=\n  (Nat.digits 2 n).reverse.map (fun d => d == 1)\n\n/-- Count each distinct output word once. -/\ndef a193020Count (n : Nat) : Nat :=\n  ((a193020Shuffles (a193020BinaryWord n) (a193020BinaryWord n)).toFinset).card\n\n/-- The eventual plus-one identity in OEIS A193020. -/\ndef wishpool_target_prop : Prop :=\n  ∃ K : Nat, 1 ≤ K ∧ ∀ k : Nat, K ≤ k → a193020Count (2 ^ k + 1) = k ^ 2\n",
+    "state": "preparing",
+    "target_digest": "b69ba037eee4effc9e0d0c9571d447f2ad1c24c5cdcb0f07c780494b8688ceab"
+  },
+  "target_id": "proposition"
+}
